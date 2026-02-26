@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Ayo¥🔥 Ultimate Pro Gamer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{
+margin:0;
+padding:0;
+font-family:monospace;
+background:#0a0a0a;
+overflow:hidden;
+text-align:center;
+color:#0f0;
+}
+
+/* Animated Background Gradient */
+body::before{
+content:"";
+position:fixed;
+top:0; left:0; right:0; bottom:0;
+background: linear-gradient(270deg, #111, #222, #111, #111);
+background-size:800% 800%;
+animation:bgAnim 20s ease infinite;
+z-index:-2;
+}
+@keyframes bgAnim{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+/* Loading Screen */
+#loader{
+position:fixed;
+width:100%;
+height:100%;
+background:black;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+z-index:999;
+}
+.loader-text{
+font-size:22px;
+color:#ff4500;
+animation:blink 1s infinite alternate;
+}
+@keyframes blink{
+from{opacity:0.3;}
+to{opacity:1;}
+}
+
+/* Welcome Screen */
+#welcomeScreen{
+display:none;
+margin-top:25vh;
+}
+#welcomeText{
+font-size:35px;
+color:#ff4500;
+text-shadow:0 0 20px #ff4500;
+}
+#fingerprint{
+width:120px;
+height:120px;
+margin:20px auto;
+border-radius:50%;
+border:3px solid #ff4500;
+box-shadow:0 0 20px #ff4500;
+display:flex;
+justify-content:center;
+align-items:center;
+cursor:pointer;
+font-size:40px;
+transition:0.3s;
+}
+#fingerprint:hover{
+transform: scale(1.1);
+box-shadow:0 0 40px #ff4500;
+}
+
+/* Terminal / Hacker Typing */
+#terminal{
+display:none;
+background:#000;
+border:2px solid #0f0;
+color:#0f0;
+padding:20px;
+margin:20px auto;
+max-width:400px;
+height:200px;
+overflow:hidden;
+text-align:left;
+font-size:16px;
+box-shadow:0 0 20px #0f0;
+}
+
+/* Access Granted */
+#access{
+display:none;
+font-size:30px;
+color:#0f0;
+text-shadow:0 0 20px #0f0,0 0 40px #0f0;
+animation:flash 1s infinite alternate;
+margin:20px auto;
+}
+@keyframes flash{
+0%{opacity:0.2;}
+100%{opacity:1;}
+}
+
+/* Main content */
+#mainContent{
+display:none;
+text-align:center;
+padding:20px;
+animation:fadeIn 1s ease forwards;
+color:white;
+position:relative;
+}
+@keyframes fadeIn{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+.profile-card{
+background:#111;
+padding:20px;
+border-radius:15px;
+box-shadow:0 0 25px #ff4500, 0 0 50px #ff4500 inset;
+max-width:320px;
+margin:20px auto;
+position:relative;
+z-index:2;
+animation:glowCard 2s infinite alternate;
+}
+@keyframes glowCard{
+0%{box-shadow:0 0 20px #ff4500, 0 0 40px #ff4500 inset;}
+100%{box-shadow:0 0 35px #ff8c00, 0 0 70px #ff8c00 inset;}
+}
+
+.rank{
+color:#ff0000;
+font-weight:bold;
+font-size:20px;
+}
+
+.uid{
+margin-top:10px;
+font-size:15px;
+color:#ccc;
+}
+
+.button{
+display:block;
+margin:15px auto;
+padding:12px 25px;
+width:220px;
+background:#25D366;
+text-decoration:none;
+border-radius:8px;
+font-weight:bold;
+box-shadow:0 0 15px #25D366;
+color:white;
+transition:0.3s;
+}
+.button:hover{
+transform:scale(1.1);
+box-shadow:0 0 30px #25D366;
+}
+
+.tiktok{
+background: linear-gradient(45deg, #ff0050, #00f2ea);
+box-shadow:0 0 15px #ff0050;
+}
+.tiktok:hover{
+transform:scale(1.1);
+box-shadow:0 0 30px #ff0050;
+}
+
+/* Fire particles */
+.particle{
+position:absolute;
+width:6px;
+height:6px;
+background:#ff4500;
+border-radius:50%;
+opacity:0.8;
+animation:float 3s linear infinite;
+z-index:1;
+}
+@keyframes float{
+0%{transform:translateY(0px) translateX(0px);}
+50%{transform:translateY(-50px) translateX(20px);}
+100%{transform:translateY(0px) translateX(0px);}
+}
+
+/* Floating game icons */
+.ficon{
+position:absolute;
+width:20px;
+height:20px;
+opacity:0.8;
+animation:floatIcon 5s linear infinite;
+z-index:1;
+}
+@keyframes floatIcon{
+0%{transform:translateY(0px) translateX(0px) rotate(0deg);}
+50%{transform:translateY(-80px) translateX(50px) rotate(180deg);}
+100%{transform:translateY(0px) translateX(0px) rotate(360deg);}
+}
+</style>
+</head>
+<body>
+
+<!-- Particles & Icons -->
+<div id="particles"></div>
+<div id="icons"></div>
+
+<!-- Loading -->
+<div id="loader">
+<div class="loader-text">Loading Ayo¥🔥 System...</div>
+</div>
+
+<!-- Welcome -->
+<div id="welcomeScreen">
+<h1 id="welcomeText">Welcome Ayo¥🔥</h1>
+<p>Tap to Unlock</p>
+<div id="fingerprint">🔓</div>
+</div>
+
+<!-- Terminal -->
+<div id="terminal"></div>
+
+<!-- Access Granted -->
+<div id="access">ACCESS GRANTED ✅</div>
+
+<!-- Main -->
+<div id="mainContent">
+<h2>Ayo¥🔥 Official Website</h2>
+<div class="profile-card">
+<h3>Pro Free Fire Player 🎮🔥</h3>
+<div class="rank">Rank: Heroic</div>
+<div class="uid">UID: 12229516151</div>
+</div>
+
+<a href="https://wa.me/2349059426017" target="_blank" class="button">
+Chat Me on WhatsApp
+</a>
+
+<a href="https://www.tiktok.com/@ayomideayodele529" target="_blank" class="button tiktok">
+Follow Me on TikTok 🎵
+</a>
+</div>
+
+<!-- Background Music -->
+<audio id="bgMusic">
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// Elements
+const loader = document.getElementById("loader");
+const welcome = document.getElementById("welcomeScreen");
+const fingerprint = document.getElementById("fingerprint");
+const terminal = document.getElementById("terminal");
+const access = document.getElementById("access");
+const main = document.getElementById("mainContent");
+const music = document.getElementById("bgMusic");
+const particlesContainer = document.getElementById("particles");
+const iconsContainer = document.getElementById("icons");
+
+// Fire particles
+for(let i=0;i<30;i++){
+    const p = document.createElement("div");
+    p.classList.add("particle");
+    p.style.top = Math.random()*window.innerHeight+"px";
+    p.style.left = Math.random()*window.innerWidth+"px";
+    p.style.width = (5+Math.random()*5)+"px";
+    p.style.height = (5+Math.random()*5)+"px";
+    particlesContainer.appendChild(p);
+}
+
+// Floating icons
+for(let i=0;i<10;i++){
+    const icon=document.createElement("div");
+    icon.classList.add("ficon");
+    icon.style.top=Math.random()*window.innerHeight+"px";
+    icon.style.left=Math.random()*window.innerWidth+"px";
+    icon.style.backgroundImage="url('https://i.postimg.cc/3J9sJm92/fire-icon.png')"; // replace with your small icon
+    icon.style.backgroundSize="contain";
+    icon.style.backgroundRepeat="no-repeat";
+    icon.style.width="20px";
+    icon.style.height="20px";
+    iconsContainer.appendChild(icon);
+}
+
+// Terminal messages
+const messages=[
+"Initializing Ayo¥🔥 system...",
+"Loading Free Fire stats...",
+"Checking Heroic rank...",
+"Verifying UID 12229516151...",
+"Welcome Heroic Player!"
+];
+
+function typeTerminal(msgs,line=0){
+    terminal.innerHTML="";
+    function typeLine(){
+        if(line<msgs.length){
+            let chars=0;
+            let interval=setInterval(()=>{
+                terminal.innerHTML=msgs[line].substring(0,chars);
+                chars++;
+                if(chars>msgs[line].length){
+                    clearInterval(interval);
+                    terminal.innerHTML+="<br>";
+                    line++;
+                    setTimeout(typeLine,500);
+                }
+            },50);
+        } else{
+            // Camera shake effect
+            document.body.style.transform="translateX(5px)";
+            setTimeout(()=>{document.body.style.transform="translateX(-5px)";},100);
+            setTimeout(()=>{document.body.style.transform="translateX(0px)";},200);
+
+            setTimeout(()=>{terminal.style.display="none"; access.style.display="block";},500);
+            setTimeout(()=>{access.style.display="none"; main.style.display="block"; music.play();},2000);
+        }
+    }
+    typeLine();
+}
+
+// Initial loading
+setTimeout(()=>{
+loader.style.display="none";
+welcome.style.display="block";
+},2500);
+
+// Fingerprint click
+fingerprint.addEventListener("click",()=>{
+welcome.style.display="none";
+terminal.style.display="block";
+typeTerminal(messages);
+});
+</script>
+
+</body>
+</html>
